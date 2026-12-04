@@ -1,0 +1,20 @@
+{
+  "tag": "eq_cut",
+  "signal": "sweep_full",
+  "signal_duration_s": 10,
+  "source": "UNPROCESSED",
+  "sample_rate": 48000,
+  "frames": 542400,
+  "duration_s": 11.3,
+  "peak": 0.4653,
+  "peak_dbfs": -6.65,
+  "rms_dbfs": -28.31,
+  "clipped": false,
+  "elapsed_ms": 11593,
+  "eq": "{\"preamp_db\":-0.5,\"filters\":[{\"kind\":\"peak\",\"freq\":4974.2,\"gain_db\":-9.45,\"q\":0.5}]}",
+  "model": "PHJ110",
+  "sdk": 33,
+  "volume": 9,
+  "volume_max": 16,
+  "ts": 1796368608406
+}

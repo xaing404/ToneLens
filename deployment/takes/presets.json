@@ -1,0 +1,183 @@
+[
+  {
+    "style": "flat",
+    "name": "均衡 / 平直",
+    "rms_before": 6.04,
+    "rms_after": 2.09,
+    "score": 92,
+    "filters": 8,
+    "preamp": -1.4,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.59,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 415.0,
+        "needed_boost_db": 14.7
+      },
+      {
+        "f_lo": 465.8,
+        "f_hi": 718.4,
+        "needed_boost_db": 16.8
+      }
+    ]
+  },
+  {
+    "style": "harman_room",
+    "name": "房间均衡（Harman 风格）",
+    "rms_before": 6.34,
+    "rms_after": 1.63,
+    "score": 93,
+    "filters": 8,
+    "preamp": -3.1,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.5,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 415.0,
+        "needed_boost_db": 14.9
+      },
+      {
+        "f_lo": 465.8,
+        "f_hi": 718.4,
+        "needed_boost_db": 16.7
+      }
+    ]
+  },
+  {
+    "style": "bass_boost",
+    "name": "低音增强",
+    "rms_before": 6.26,
+    "rms_after": 1.65,
+    "score": 93,
+    "filters": 8,
+    "preamp": -3.2,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.52,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 718.4,
+        "needed_boost_db": 16.9
+      }
+    ]
+  },
+  {
+    "style": "vocal",
+    "name": "人声清晰",
+    "rms_before": 5.27,
+    "rms_after": 1.84,
+    "score": 93,
+    "filters": 8,
+    "preamp": -3.6,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.6,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 232.9,
+        "needed_boost_db": 11.3
+      },
+      {
+        "f_lo": 285.1,
+        "f_hi": 380.5,
+        "needed_boost_db": 12.3
+      },
+      {
+        "f_lo": 508.0,
+        "f_hi": 697.9,
+        "needed_boost_db": 16.2
+      }
+    ]
+  },
+  {
+    "style": "cinema",
+    "name": "影院 / 大动态",
+    "rms_before": 5.97,
+    "rms_after": 2.48,
+    "score": 90,
+    "filters": 8,
+    "preamp": -1.5,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.55,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 718.4,
+        "needed_boost_db": 17.0
+      }
+    ]
+  },
+  {
+    "style": "night",
+    "name": "夜间 / 小音量",
+    "rms_before": 5.0,
+    "rms_after": 1.31,
+    "score": 95,
+    "filters": 8,
+    "preamp": -1.1,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.58,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 718.4,
+        "needed_boost_db": 17.3
+      }
+    ]
+  },
+  {
+    "style": "warm",
+    "name": "温暖 / 耐听",
+    "rms_before": 6.88,
+    "rms_after": 1.62,
+    "score": 94,
+    "filters": 8,
+    "preamp": -0.9,
+    "gain_ok": true,
+    "q_ok": true,
+    "freq_ok": true,
+    "preamp_ok": true,
+    "n_ok": true,
+    "digital_peak_db": -0.57,
+    "headroom_ok": true,
+    "limited": [
+      {
+        "f_lo": 201.6,
+        "f_hi": 718.4,
+        "needed_boost_db": 17.2
+      }
+    ]
+  }
+]

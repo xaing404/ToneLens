@@ -1,0 +1,11 @@
+{
+  "preamp_db": -0.5,
+  "filters": [
+    {
+      "kind": "peak",
+      "freq": 4974.2,
+      "gain_db": -9.45,
+      "q": 0.5
+    }
+  ]
+}

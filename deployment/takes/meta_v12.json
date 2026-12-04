@@ -1,0 +1,20 @@
+{
+  "tag": "v12",
+  "signal": "sweep_full",
+  "signal_duration_s": 10,
+  "source": "UNPROCESSED",
+  "sample_rate": 48000,
+  "frames": 542400,
+  "duration_s": 11.3,
+  "peak": 1,
+  "peak_dbfs": 0,
+  "rms_dbfs": -19.42,
+  "clipped": true,
+  "elapsed_ms": 11576,
+  "eq": "{}",
+  "model": "PHJ110",
+  "sdk": 33,
+  "volume": 12,
+  "volume_max": 16,
+  "ts": 1796367958818
+}

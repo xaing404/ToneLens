@@ -1,0 +1,20 @@
+{
+  "tag": "thd1",
+  "signal": "cal_1k",
+  "signal_duration_s": 1,
+  "source": "UNPROCESSED",
+  "sample_rate": 48000,
+  "frames": 110400,
+  "duration_s": 2.3,
+  "peak": 0.0332,
+  "peak_dbfs": -29.58,
+  "rms_dbfs": -42.61,
+  "clipped": false,
+  "elapsed_ms": 2581,
+  "eq": "{}",
+  "model": "PHJ110",
+  "sdk": 33,
+  "volume": 9,
+  "volume_max": 16,
+  "ts": 1796368702550
+}

@@ -1,0 +1,20 @@
+{
+  "tag": "eq_harman",
+  "signal": "sweep_full",
+  "signal_duration_s": 10,
+  "source": "UNPROCESSED",
+  "sample_rate": 48000,
+  "frames": 542400,
+  "duration_s": 11.3,
+  "peak": 0.91721,
+  "peak_dbfs": -0.75,
+  "rms_dbfs": -22.37,
+  "clipped": false,
+  "elapsed_ms": 11595,
+  "eq": "{",
+  "model": "PHJ110",
+  "sdk": 33,
+  "volume": 9,
+  "volume_max": 16,
+  "ts": 1796368382545
+}

@@ -1,0 +1,21 @@
+# 构建产物与工具链（体积大，可由脚本重建）
+android-sdk/
+android/build/
+*.apk
+*.keystore
+
+# 音频二进制（测试音可由 tools/tonegen.py 重新生成）
+*.wav
+*.pcm
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 本地会话数据
+.workbuddy-ai/
+
+# 系统
+Thumbs.db
+.DS_Store

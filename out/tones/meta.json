@@ -1,0 +1,76 @@
+{
+  "fs": 48000,
+  "bit_depth": 16,
+  "channels": 1,
+  "generator": "tonegen.py v1.0",
+  "assets": [
+    {
+      "file": "sweep_full.wav",
+      "fs": 48000,
+      "bits": 16,
+      "channels": 1,
+      "duration_s": 10.0,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -9.02,
+      "type": "log_sweep",
+      "f1": 20,
+      "f2": 20000,
+      "inverse_flatness_db": 0.02
+    },
+    {
+      "file": "sweep_low.wav",
+      "fs": 48000,
+      "bits": 16,
+      "channels": 1,
+      "duration_s": 30.0,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -9.01,
+      "type": "log_sweep_low",
+      "f1": 20,
+      "f2": 300
+    },
+    {
+      "file": "multitone.wav",
+      "fs": 48000,
+      "bits": 16,
+      "channels": 1,
+      "duration_s": 3.0,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.57,
+      "type": "multitone",
+      "count": 20
+    },
+    {
+      "file": "pink.wav",
+      "fs": 48000,
+      "bits": 16,
+      "channels": 1,
+      "duration_s": 5.0,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -15.65,
+      "type": "pink_noise"
+    },
+    {
+      "file": "cal_1k.wav",
+      "fs": 48000,
+      "bits": 16,
+      "channels": 1,
+      "duration_s": 1.0,
+      "peak_dbfs": -18.0,
+      "rms_dbfs": -21.07,
+      "type": "sine_1k",
+      "amp_dbfs": -18.0
+    },
+    {
+      "file": "sweep_full_lead.wav",
+      "fs": 48000,
+      "bits": 16,
+      "channels": 1,
+      "duration_s": 10.75,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -9.33,
+      "type": "log_sweep_with_lead_in"
+    }
+  ],
+  "inverse_filter_flatness_db": 0.02
+}

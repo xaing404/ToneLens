@@ -1,0 +1,53 @@
+{
+  "preamp_db": -3.6,
+  "filters": [
+    {
+      "kind": "peak",
+      "freq": 1107.9,
+      "gain_db": -8.61,
+      "q": 2.08
+    },
+    {
+      "kind": "peak",
+      "freq": 4974.2,
+      "gain_db": -7.02,
+      "q": 1.6
+    },
+    {
+      "kind": "peak",
+      "freq": 3319.9,
+      "gain_db": 3.0,
+      "q": 3.55
+    },
+    {
+      "kind": "peak",
+      "freq": 761.1,
+      "gain_db": 3.0,
+      "q": 2.61
+    },
+    {
+      "kind": "peak",
+      "freq": 2215.8,
+      "gain_db": -4.95,
+      "q": 2.17
+    },
+    {
+      "kind": "peak",
+      "freq": 2873.5,
+      "gain_db": 3.0,
+      "q": 3.07
+    },
+    {
+      "kind": "peak",
+      "freq": 493.5,
+      "gain_db": 3.0,
+      "q": 3.87
+    },
+    {
+      "kind": "peak",
+      "freq": 239.7,
+      "gain_db": 3.0,
+      "q": 4.59
+    }
+  ]
+}
