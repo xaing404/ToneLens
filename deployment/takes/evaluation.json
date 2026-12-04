@@ -22,25 +22,53 @@
   "closed_loop": [
     {
       "take": "eq_harman2",
+      "level_offset_db": 3.67,
       "pred_vs_meas_rms": 2.82,
       "pred_vs_meas_max": 9.39,
       "corr": 0.439,
       "target_before": 6.44,
       "target_after": 4.04,
-      "improvement_pct": 37.4
+      "improvement_pct": 37.4,
+      "baseline_noise_dbfs": -60.4,
+      "take_noise_dbfs": -61.1,
+      "noise_delta_db": -0.7,
+      "same_noise_condition": true,
+      "baseline": "base1"
     },
     {
       "take": "eq_cut",
+      "level_offset_db": -1.8,
       "pred_vs_meas_rms": 4.46,
       "pred_vs_meas_max": 9.12,
       "corr": 0.57,
       "target_before": 6.44,
       "target_after": 4.96,
-      "improvement_pct": 23.0
+      "improvement_pct": 23.0,
+      "baseline_noise_dbfs": -60.4,
+      "take_noise_dbfs": -51.5,
+      "noise_delta_db": 8.9,
+      "same_noise_condition": false,
+      "baseline": "base1"
+    },
+    {
+      "take": "eq_harman4",
+      "level_offset_db": 5.57,
+      "pred_vs_meas_rms": 3.77,
+      "pred_vs_meas_max": 12.65,
+      "corr": 0.445,
+      "target_before": 5.03,
+      "target_after": 5.01,
+      "improvement_pct": 0.5,
+      "baseline_noise_dbfs": -54.8,
+      "take_noise_dbfs": -57.7,
+      "noise_delta_db": -2.9,
+      "same_noise_condition": true,
+      "baseline": "base4"
     }
   ],
   "band_hz": [
     700.0,
     7000.0
-  ]
+  ],
+  "note": "闭环对比须使用同一噪声条件的基线与复测（FIX-04）"
 }

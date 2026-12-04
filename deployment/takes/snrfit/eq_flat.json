@@ -1,0 +1,57 @@
+{
+  "preamp_db": -1.5,
+  "makeup_db": 6.0,
+  "loudness_delta_db": -0.67,
+  "predicted_peak_db": 5.48,
+  "limiter": true,
+  "filters": [
+    {
+      "kind": "peak",
+      "freq": 1107.9,
+      "gain_db": -8.71,
+      "q": 0.56
+    },
+    {
+      "kind": "peak",
+      "freq": 761.1,
+      "gain_db": 3.0,
+      "q": 1.0
+    },
+    {
+      "kind": "peak",
+      "freq": 4974.2,
+      "gain_db": -7.08,
+      "q": 1.55
+    },
+    {
+      "kind": "peak",
+      "freq": 3319.9,
+      "gain_db": 3.0,
+      "q": 3.55
+    },
+    {
+      "kind": "peak",
+      "freq": 427.1,
+      "gain_db": 3.0,
+      "q": 0.68
+    },
+    {
+      "kind": "peak",
+      "freq": 2347.5,
+      "gain_db": -2.79,
+      "q": 3.55
+    },
+    {
+      "kind": "peak",
+      "freq": 2873.5,
+      "gain_db": 2.85,
+      "q": 3.07
+    },
+    {
+      "kind": "peak",
+      "freq": 4063.7,
+      "gain_db": -2.65,
+      "q": 5.01
+    }
+  ]
+}

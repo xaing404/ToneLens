@@ -1,0 +1,91 @@
+{
+  "eq_file": "eq_harman_room.json",
+  "preamp_db": -3.1,
+  "makeup_db": 6.0,
+  "filters": 8,
+  "scenarios": [
+    {
+      "input": "sweep_full",
+      "input_peak_dbfs": -6.0,
+      "d4_band_hz": [
+        400.0,
+        8000.0
+      ],
+      "rms_before_db": -12.64,
+      "rms_eq_only_db": -18.96,
+      "rms_eq_makeup_limiter_db": -12.96,
+      "doc_band_hz": [
+        500.0,
+        7000.0
+      ],
+      "doc_rms_eq_only_db": -20.22,
+      "doc_rms_full_db": -14.22,
+      "limiter_engaged_frac": 0.0,
+      "limiter_engaged_samples": 0,
+      "pre_limit_peak_dbfs": -0.51,
+      "post_limit_peak_dbfs": -0.51,
+      "delta_eq_only_db": -6.32,
+      "delta_full_db": -0.32,
+      "doc_delta_eq_only_db": -7.03,
+      "doc_delta_full_db": -1.03,
+      "d4_pass": true
+    },
+    {
+      "input": "pink_peak_-6dBFS",
+      "input_peak_dbfs": -6.0,
+      "d4_band_hz": [
+        400.0,
+        8000.0
+      ],
+      "rms_before_db": -24.77,
+      "rms_eq_only_db": -31.15,
+      "rms_eq_makeup_limiter_db": -25.15,
+      "doc_band_hz": [
+        500.0,
+        7000.0
+      ],
+      "doc_rms_eq_only_db": -32.31,
+      "doc_rms_full_db": -26.31,
+      "limiter_engaged_frac": 0.0,
+      "limiter_engaged_samples": 0,
+      "pre_limit_peak_dbfs": -3.98,
+      "post_limit_peak_dbfs": -3.98,
+      "delta_eq_only_db": -6.38,
+      "delta_full_db": -0.38,
+      "doc_delta_eq_only_db": -7.02,
+      "doc_delta_full_db": -1.02,
+      "d4_pass": true
+    },
+    {
+      "input": "pink_peak_0dBFS",
+      "input_peak_dbfs": 0.0,
+      "d4_band_hz": [
+        400.0,
+        8000.0
+      ],
+      "rms_before_db": -18.77,
+      "rms_eq_only_db": -25.15,
+      "rms_eq_makeup_limiter_db": -19.15,
+      "doc_band_hz": [
+        500.0,
+        7000.0
+      ],
+      "doc_rms_eq_only_db": -26.31,
+      "doc_rms_full_db": -20.32,
+      "limiter_engaged_frac": 0.001,
+      "limiter_engaged_samples": 241,
+      "pre_limit_peak_dbfs": 2.02,
+      "post_limit_peak_dbfs": -0.0,
+      "delta_eq_only_db": -6.38,
+      "delta_full_db": -0.38,
+      "doc_delta_eq_only_db": -7.02,
+      "doc_delta_full_db": -1.03,
+      "d4_pass": true
+    }
+  ],
+  "eq_max_db": 2.6,
+  "eq_min_db": -8.83,
+  "d5_digital_peak_db": -0.5,
+  "d5_pass": true,
+  "d4_all_pass": true
+}

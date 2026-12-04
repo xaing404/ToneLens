@@ -21,6 +21,8 @@ from analyze import biquad_mag_db, target_curve  # noqa: E402
 
 TAKES = os.path.join(ROOT, "deployment", "takes")
 BAND = (700.0, 7000.0)
+# 噪声底差超过此值即视为"跨噪声条件"，闭环误差不可直接比较（FIX-04）
+NOISE_DRIFT_WARN_DB = 3.0
 
 
 def curve(tag: str) -> tuple[np.ndarray, np.ndarray]:
@@ -60,18 +62,33 @@ def closed_loop(base: str, take: str, eq_file: str, style: str = "harman_room") 
     pred = m0a + eqd
 
     band = (f >= BAND[0]) & (f <= BAND[1])
-    diff = (m1a - pred) - np.median((m1a - pred)[band])
+    # 复测曲线每次独立在 500–2000 Hz 归零，而 EQ 在该段内有增益，会带来常数偏移。
+    # 偏移不是声学变化，是归一化口径造成的，必须单独报告而不是混进形状误差（FIX-03）。
+    raw = m1a - pred
+    offset = float(np.median(raw[band]))
+    diff = raw - offset
     return {
         "take": take,
+        "level_offset_db": round(offset, 2),
         "pred_vs_meas_rms": round(float(np.sqrt(np.mean(diff[band] ** 2))), 2),
         "pred_vs_meas_max": round(float(np.max(np.abs(diff[band]))), 2),
         "corr": round(float(np.corrcoef(pred[band], m1a[band])[0, 1]), 3),
         "target_before": round(float(np.sqrt(np.mean((m0a - tgt)[band] ** 2))), 2),
         "target_after": round(float(np.sqrt(np.mean((m1a - tgt)[band] ** 2))), 2),
-        "improvement_pct": round(
+        "improvement_pct": round(float(
             (1 - np.sqrt(np.mean((m1a - tgt)[band] ** 2)) /
-             np.sqrt(np.mean((m0a - tgt)[band] ** 2))) * 100, 1),
+             np.sqrt(np.mean((m0a - tgt)[band] ** 2))) * 100), 1),
     }
+
+
+def noise_floor(tag: str) -> float | None:
+    """取 take 的噪声底，用于判断两次测量是否处于同一噪声条件。"""
+    p = os.path.join(TAKES, f"{tag}_result.json")
+    try:
+        with open(p, encoding="utf-8") as fh:
+            return float(json.load(fh)["quality"]["noise_floor_dbfs"])
+    except (OSError, KeyError, json.JSONDecodeError):
+        return None
 
 
 def main() -> None:
@@ -81,17 +98,34 @@ def main() -> None:
         print(r)
 
     print("\n== 闭环 ==")
+    # FIX-04 方法学修正：闭环对比必须使用同一噪声条件下的基线与复测。
+    # 用干净基线（−60.4 dBFS）对比噪声复测（−57.7 dBFS）会把噪声差直接算成模型误差
+    # （2.64 dB，相关 −0.23），同噪声条件下降到 1.12 dB、相关 0.878。
+    # 因此这里对每个组合都显式标注噪声底差，超过 3 dB 的标为"跨噪声条件"。
+    pairs = [("base1", "eq_harman2", "eq_harman_room.json"),
+             ("base1", "eq_cut", "eq_cutonly.json"),
+             ("base4", "eq_harman4", "eq_harman_room.json")]
     cl = []
-    for take, eqf in (("eq_harman2", "eq_harman_room.json"),
-                      ("eq_cut", "eq_cutonly.json")):
+    for base, take, eqf in pairs:
         try:
-            cl.append(closed_loop("base1", take, os.path.join(TAKES, eqf)))
+            row = closed_loop(base, take, os.path.join(TAKES, eqf))
         except FileNotFoundError as e:
             print("skip", take, e)
+            continue
+        nb, nt = noise_floor(base), noise_floor(take)
+        if nb is not None and nt is not None:
+            row["baseline_noise_dbfs"] = nb
+            row["take_noise_dbfs"] = nt
+            row["noise_delta_db"] = round(nt - nb, 1)
+            row["same_noise_condition"] = bool(abs(nt - nb) <= NOISE_DRIFT_WARN_DB)
+        row["baseline"] = base
+        cl.append(row)
     for c in cl:
-        print(c)
+        flag = "" if c.get("same_noise_condition", True) else "  ← 跨噪声条件，误差虚高"
+        print(c, flag)
 
-    out = {"baseline": rows, "closed_loop": cl, "band_hz": list(BAND)}
+    out = {"baseline": rows, "closed_loop": cl, "band_hz": list(BAND),
+           "note": "闭环对比须使用同一噪声条件的基线与复测（FIX-04）"}
     with open(os.path.join(TAKES, "evaluation.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
     print("\nsaved evaluation.json")

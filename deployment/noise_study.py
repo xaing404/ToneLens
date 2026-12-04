@@ -21,8 +21,9 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from analyze import (TARGETS, analyze, frac_octave_grid, measure,  # noqa: E402
-                     load_wav_mono, target_curve)
+from analyze import (MIN_USABLE_WIDTH_OCT, SNR_USABLE_MIN_DB, TARGETS,  # noqa: E402
+                     analyze, frac_octave_grid, measure, load_wav_mono,
+                     target_curve)
 
 TAKES = os.path.join(ROOT, "deployment", "takes")
 REF = os.path.join(ROOT, "android", "app", "assets", "tones", "sweep_full.wav")
@@ -54,7 +55,7 @@ def rms_vs_target(db, style="harman_room", lo=700, hi=7000):
     return round(float(np.sqrt(np.mean((y - tgt)[b] ** 2))), 2)
 
 
-def usable_band(snr, thr=12.0):
+def usable_band(snr, thr=SNR_USABLE_MIN_DB):
     from analyze import smooth_frac_octave
     s = smooth_frac_octave(F, snr, 3.0, variable=False)
     ok = s >= thr
@@ -66,7 +67,9 @@ def usable_band(snr, thr=12.0):
             runs.append((start, i - 1)); start = None
     if start is not None:
         runs.append((start, len(ok) - 1))
-    runs = [r for r in runs if F[r[1]] / F[r[0]] >= 0.5]
+    # 宽度按倍频程判定。写成 F[hi]/F[lo] >= 0.5 时该比值恒 >= 1，条件永远成立，
+    # 过滤退化为空操作 —— 必须用 log2。
+    runs = [r for r in runs if np.log2(F[r[1]] / F[r[0]]) >= MIN_USABLE_WIDTH_OCT]
     if not runs:
         return None
     a, b = max(runs, key=lambda r: np.log2(F[r[1]] / F[r[0]]))
@@ -80,8 +83,8 @@ def main() -> None:
     print("== 单次测量 ==")
     single = []
     for t, m in zip(("base1", "base2", "base3"), ms):
-        row = {"take": t, "snr_db": m.snr_db,
-               "noise_dbfs": m.noise_floor_db,
+        row = {"take": t, "snr_db": float(m.snr_db),
+               "noise_dbfs": float(m.noise_floor_db),
                "usable": usable_band(m.snr_band_db),
                "rms_target": rms_vs_target(m.db)}
         single.append(row)
