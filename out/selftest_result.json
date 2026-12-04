@@ -65,6 +65,10 @@
   ],
   "eq": {
     "preamp_db": -3.8,
+    "makeup_db": 3.8,
+    "loudness_delta_db": -0.04,
+    "predicted_peak_db": 3.28,
+    "limiter": true,
     "filters": [
       {
         "kind": "peak",

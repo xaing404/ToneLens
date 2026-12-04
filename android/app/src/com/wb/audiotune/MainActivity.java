@@ -152,7 +152,9 @@ public class MainActivity extends Activity {
             in.close();
         }
 
-        EqChain chain = buildEq(eqJson);
+        // 测量链路必须保持线性：只加 preamp，不加 makeup，也不触发限幅。
+        // 否则测试音会被压缩，测出来的频响是"限幅后"的，闭环验证失效。
+        EqChain chain = buildEq(eqJson, !"measure".equals(mode));
 
         if ("dsptest".equals(mode)) {
             // 纯 DSP 验证：把测试音过一遍 EQ 链，结果写盘，由控制端与模型比对
@@ -247,13 +249,14 @@ public class MainActivity extends Activity {
         }
     }
 
-    private EqChain buildEq(String eqJson) {
+    private EqChain buildEq(String eqJson, boolean withMakeup) {
         if (eqJson == null || eqJson.trim().isEmpty() || "{}".equals(eqJson.trim())) {
             return EqChain.identity();
         }
         try {
             JSONObject o = new JSONObject(eqJson);
             double preamp = o.optDouble("preamp_db", 0.0);
+            double makeup = withMakeup ? o.optDouble("makeup_db", 0.0) : 0.0;
             JSONArray arr = o.optJSONArray("filters");
             List<Biquad> list = new ArrayList<>();
             if (arr != null) {
@@ -269,7 +272,7 @@ public class MainActivity extends Activity {
                     list.add(Biquad.of(kind, f0, g, Math.max(q, 0.1), AudioEngine.FS));
                 }
             }
-            return new EqChain(list, preamp);
+            return new EqChain(list, preamp, makeup);
         } catch (Exception e) {
             Log.w(TAG, "bad eq json, fallback identity", e);
             return EqChain.identity();

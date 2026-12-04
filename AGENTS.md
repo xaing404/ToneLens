@@ -65,6 +65,8 @@
 │   ├── closed_loop.py           # 预测 vs 实测
 │   ├── evaluate.py              # 统一口径评估（基线/闭环）
 │   ├── cross_measure.py         # 笔记本麦克风交叉测量
+│   ├── refine.py                # 提升无效带检测 + 二轮重拟合
+│   ├── noise_study.py           # 噪声影响量化（单次 vs 平均、SNR 加权开关）
 │   ├── summary.png / .csv       # 汇总图与数据
 │   └── takes/                   # 每次测量的 JSON/PNG/WAV（WAV 与 PCM 被 git 忽略）
 └── out/                         # 自检产物与临时输出（*.wav 忽略）
@@ -84,6 +86,8 @@
 | `run_take.py` | 设备侧一次完整测量的编排与落盘 | 不要内联分析算法 |
 | `presets.py` | 由一次基线生成 7 套参数并做约束校验 | 不要放宽 C1–C5 |
 | `closed_loop.py` / `evaluate.py` | 结果对比与统一口径打分 | 不要改对齐方式（见 §7） |
+| `refine.py` | 复测后判定"提升是否兑现"，排除无效带重拟合 | 判定前必须先扣掉归零偏移 |
+| `noise_study.py` | 噪声对可用频段/重复性/闭环误差的量化 | 只做研究，不进生产管线 |
 
 ---
 

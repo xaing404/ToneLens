@@ -509,7 +509,9 @@ def measure(rec: np.ndarray, ref: np.ndarray, fs: int, f: np.ndarray,
 
 def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
             cal_path: str | None = None, n_peak: int = 8,
-            max_boost: float = 3.0, max_freq: float = 16_000.0) -> dict:
+            max_boost: float = 3.0, max_freq: float = 16_000.0,
+            exclude_bands: list[tuple[float, float]] | None = None,
+            snr_weight: bool = True) -> dict:
     fs, rec = load_wav_mono(rec_path)
     fs_ref, ref = load_wav_mono(ref_path)
     if fs_ref != fs:
@@ -561,19 +563,30 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
     else:
         limited = []
     excl = null_mask | limited_mask
+    # 外部传入的"提升无效"频段（由复测结果判定），同样不参与拟合
+    for lo, hi in (exclude_bands or []):
+        excl |= (f >= lo) & (f <= hi)
 
     w = np.ones_like(f)
     w[f < 45] = 0.3
     w[f > 16_000] = 0.3
+    if snr_weight:
+        # 噪声加权：SNR 越低权重越小，避免用噪声底去驱动滤波器
+        w *= np.clip((snr_s - 6.0) / 14.0, 0.05, 1.0)
     w[excl] = 0.0
     filters, rms_resid = fit_peq(f, delta, fs, n_peak=n_peak,
                                  max_boost_db=max_boost, weight=w,
                                  exclude=excl, f_range=(f_lo, f_hi))
 
     eq_db = eq_sum(f, filters, fs)
-    # preamp 只负责 headroom：-max(EQ) 之外再留 0.5 dB 余量，
-    # 避免 EQ 后峰值贴 0 dBFS（重采样/级联滤波的过冲会削波）
+    # preamp 负责 headroom：-max(EQ) 之外再留 0.5 dB 余量，避免级联滤波过冲削波。
     preamp = float(np.floor(min(0.0, -np.max(eq_db) - 0.5) * 10.0) / 10.0)
+    # makeup 负责响度：把 EQ 在可用带内的平均衰减补回来（粉噪加权 ≈ 对数网格等权）。
+    # 补不回来时如实报告 loudness_delta_db，并由播放端限幅器兜底峰值。
+    avg_eq = float(np.mean(eq_db[usable_mask & (~excl)])) if np.any(usable_mask & (~excl)) else 0.0
+    makeup = float(np.floor(np.clip(-avg_eq - preamp, 0.0, 6.0) * 10.0) / 10.0)
+    loudness_delta = round(preamp + makeup + avg_eq, 2)
+    predicted_peak = round(preamp + makeup + float(np.max(eq_db)), 2)
     corrected = m.db + eq_db
     err_before = tgt - m.db
     err_after = tgt - corrected
@@ -602,6 +615,10 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
         "limited": limited,
         "eq": {
             "preamp_db": preamp,
+            "makeup_db": makeup,
+            "loudness_delta_db": loudness_delta,
+            "predicted_peak_db": predicted_peak,
+            "limiter": bool(predicted_peak > -0.5),
             "filters": [asdict(x) for x in filters],
         },
         "metrics": {

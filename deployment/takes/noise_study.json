@@ -1,0 +1,63 @@
+{
+  "single": [
+    {
+      "take": "base1",
+      "snr_db": 38.3,
+      "noise_dbfs": -60.4,
+      "usable": [
+        201.6,
+        20480.0
+      ],
+      "rms_target": 6.45
+    },
+    {
+      "take": "base2",
+      "snr_db": 40.7,
+      "noise_dbfs": -62.8,
+      "usable": [
+        169.5,
+        20480.0
+      ],
+      "rms_target": 4.57
+    },
+    {
+      "take": "base3",
+      "snr_db": 38.5,
+      "noise_dbfs": -60.5,
+      "usable": [
+        207.5,
+        20480.0
+      ],
+      "rms_target": 5.98
+    }
+  ],
+  "average": {
+    "snr_db": 39.2,
+    "usable": [
+      184.9,
+      20480.0
+    ],
+    "rms_target": 5.62
+  },
+  "repeatability": {
+    "single_sigma": 0.72,
+    "sem_3avg": 0.42,
+    "systematic_spread": 1.41
+  },
+  "snr_weight": {
+    "on": {
+      "rms_error_before_db": 4.25,
+      "rms_error_after_db": 1.19,
+      "max_error_after_db": 4.51,
+      "score_before": 83,
+      "score_after": 95
+    },
+    "off": {
+      "rms_error_before_db": 4.25,
+      "rms_error_after_db": 1.19,
+      "max_error_after_db": 4.51,
+      "score_before": 83,
+      "score_after": 95
+    }
+  }
+}

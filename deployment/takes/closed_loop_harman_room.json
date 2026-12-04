@@ -1,67 +1,67 @@
 {
-  "baseline": "base1",
-  "eq_take": "eq_cut",
+  "baseline": "base4",
+  "eq_take": "eq_harman4",
   "style": "harman_room",
   "band_hz": [
-    700.0,
+    1000.0,
     7000.0
   ],
-  "level_offset_db": -1.8,
-  "predicted_vs_measured_rms_db": 4.46,
-  "predicted_vs_measured_max_db": 9.12,
-  "correlation": 0.5699,
-  "target_rms_before_db": 6.36,
-  "target_rms_after_db": 4.99,
-  "improvement_pct": 21.6,
+  "level_offset_db": 5.77,
+  "predicted_vs_measured_rms_db": 1.12,
+  "predicted_vs_measured_max_db": 3.29,
+  "correlation": 0.8783,
+  "target_rms_before_db": 5.18,
+  "target_rms_after_db": 4.6,
+  "improvement_pct": 11.1,
   "points": [
     {
       "f": 403.0,
-      "measured_base": -7.0,
-      "predicted": -7.27,
-      "measured_eq": -5.76,
-      "delta": 3.31
+      "measured_base": -6.01,
+      "predicted": -5.32,
+      "measured_eq": -5.54,
+      "delta": -5.99
     },
     {
       "f": 622.0,
-      "measured_base": -15.82,
-      "predicted": -16.44,
-      "measured_eq": -5.98,
-      "delta": 12.26
+      "measured_base": -11.39,
+      "predicted": -11.49,
+      "measured_eq": -1.99,
+      "delta": 3.73
     },
     {
       "f": 987.0,
-      "measured_base": 5.98,
-      "predicted": 4.53,
-      "measured_eq": 7.17,
-      "delta": 4.44
+      "measured_base": 4.26,
+      "predicted": -1.52,
+      "measured_eq": 0.25,
+      "delta": -4.0
     },
     {
       "f": 1613.0,
-      "measured_base": 5.37,
-      "predicted": 2.15,
-      "measured_eq": -1.94,
-      "delta": -2.3
+      "measured_base": 5.59,
+      "predicted": 0.38,
+      "measured_eq": 4.94,
+      "delta": -1.21
     },
     {
       "f": 2487.0,
-      "measured_base": 6.61,
-      "predicted": 0.85,
-      "measured_eq": -0.91,
-      "delta": 0.03
+      "measured_base": 6.98,
+      "predicted": 0.14,
+      "measured_eq": 6.08,
+      "delta": 0.17
     },
     {
       "f": 3948.0,
-      "measured_base": 6.59,
-      "predicted": -2.23,
-      "measured_eq": -5.38,
-      "delta": -1.36
+      "measured_base": 3.64,
+      "predicted": -3.67,
+      "measured_eq": 3.77,
+      "delta": 1.67
     },
     {
       "f": 6267.0,
-      "measured_base": 5.77,
-      "predicted": -3.0,
-      "measured_eq": -5.45,
-      "delta": -0.65
+      "measured_base": 1.11,
+      "predicted": -5.31,
+      "measured_eq": 0.9,
+      "delta": 0.44
     }
   ]
 }

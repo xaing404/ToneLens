@@ -1,0 +1,20 @@
+{
+  "tag": "eq_harman4",
+  "signal": "sweep_full",
+  "signal_duration_s": 10,
+  "source": "UNPROCESSED",
+  "sample_rate": 48000,
+  "frames": 542400,
+  "duration_s": 11.3,
+  "peak": 0.29279,
+  "peak_dbfs": -10.67,
+  "rms_dbfs": -31.54,
+  "clipped": false,
+  "elapsed_ms": 11586,
+  "eq": "{\"preamp_db\":-3.1,\"makeup_db\":6.0,\"loudness_delta_db\":-2.75,\"predicted_peak_db\":5.5,\"limiter\":true,\"filters\":[{\"kind\":\"peak\",\"freq\":4974.2,\"gain_db\":-9.45,\"q\":0.5},{\"kind\":\"peak\",\"freq\":3319.9,\"gain_db\":3.0,\"q\":2.69},{\"kind\":\"peak\",\"freq\":1107.9,\"gain_db\":-6.94,\"q\":2.69},{\"kind\":\"peak\",\"freq\":761.1,\"gain_db\":3.0,\"q\":3.45},{\"kind\":\"peak\",\"freq\":2873.5,\"gain_db\":3.0,\"q\":3.07},{\"kind\":\"peak\",\"freq\":2347.5,\"gain_db\":-3.48,\"q\":1.93},{\"kind\":\"peak\",\"freq\":452.5,\"gain_db\":3.0,\"q\":6.0},{\"kind\":\"peak\",\"freq\":6450.8,\"gain_db\":2.47,\"q\":4.73}]}",
+  "model": "PHJ110",
+  "sdk": 33,
+  "volume": 9,
+  "volume_max": 16,
+  "ts": 1796370586943
+}

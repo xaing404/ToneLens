@@ -1,5 +1,9 @@
 {
   "preamp_db": -3.6,
+  "makeup_db": 6.0,
+  "loudness_delta_db": -0.62,
+  "predicted_peak_db": 5.4,
+  "limiter": true,
   "filters": [
     {
       "kind": "peak",
