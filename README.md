@@ -48,7 +48,7 @@ python tools/analyze.py run --rec out/rec.wav --ref out/tones/sweep_full.wav \
 |---|---|
 | 逆滤波器平坦度（100 Hz–10 kHz） | 0.02 dB |
 | 反卷积还原误差（合成房间，含反射与 −70 dBFS 底噪） | 1.16 dB RMS / 3.84 dB max |
-| EQ 拟合（房间均衡预设） | 2.49 → 1.57 dB RMS，10 个滤波器，preamp −3.4 dB |
+| EQ 拟合（房间均衡预设） | 2.51 → 1.72 dB RMS，10 个滤波器，preamp −3.8 dB |
 | EQ 拟合（低音增强预设） | 2.06 → 1.23 dB RMS，8 个滤波器 |
 | 不可校正区识别 | 101–131 Hz 需 +14.5 dB，判定为硬件受限 |
 
