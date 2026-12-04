@@ -13,12 +13,13 @@
     "rt60_s": 0.3,
     "noise_floor_dbfs": -66.3,
     "confidence": "high",
+    "low_confidence_reasons": [],
     "usable_band_hz": [
       30.0,
-      14905.9
+      7000.0
     ],
-    "mic_confidence_max_hz": 16000.0,
-    "band_snr_min_db": 11.2
+    "mic_confidence_max_hz": 7000.0,
+    "band_snr_min_db": 56.0
   },
   "modes": [
     {
@@ -66,7 +67,7 @@
   "eq": {
     "preamp_db": -3.8,
     "makeup_db": 3.8,
-    "loudness_delta_db": -0.04,
+    "loudness_delta_db": -0.03,
     "predicted_peak_db": 3.28,
     "limiter": true,
     "filters": [
@@ -133,10 +134,10 @@
     ]
   },
   "metrics": {
-    "rms_error_before_db": 2.51,
-    "rms_error_after_db": 1.72,
+    "rms_error_before_db": 2.67,
+    "rms_error_after_db": 1.8,
     "max_error_after_db": 5.65,
-    "score_before": 90,
+    "score_before": 89,
     "score_after": 93
   },
   "curves": {

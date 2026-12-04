@@ -34,6 +34,37 @@ from scipy.signal import find_peaks, welch
 
 EPS = 1e-12
 
+# ================================================================ 门控常量
+# 以下阈值来自 deployment/修复文档.md §4「参数调整对照表」，改动需同步该表。
+
+# 可用频段判定：1/3 oct 平滑后的逐频段 SNR 下限。
+# 修复前为 10 dB 且用原始曲线判定，低频 SNR 抖动 ±6 dB 会让下限在 130–600 Hz 间跳变；
+# 提到 12 dB 是为噪声起伏留 2 dB 余量。
+SNR_USABLE_MIN_DB = 12.0
+
+# 可用频段最小宽度（倍频程）。短于此的连续段视为孤立高 SNR 点，不算一段。
+MIN_USABLE_WIDTH_OCT = 0.5
+
+# SNR 加权拟合：w = clip((SNR - 6) / 14, 0.05, 1)。
+# 6 dB 以下几乎全是噪声，权重压到 0.05 防止噪声底驱动滤波器；20 dB 以上视为可信。
+SNR_WEIGHT_FLOOR_DB = 6.0
+SNR_WEIGHT_SPAN_DB = 14.0
+SNR_WEIGHT_MIN = 0.05
+
+# 质量门控：可用带内最低 SNR 低于此值时结果标记为 low confidence。
+# 实测 base4 的 band_snr_min_db 仅 5.8 dB，噪声已能解释大部分偏差。
+LOW_CONFIDENCE_BAND_SNR_DB = 8.0
+
+# 麦克风置信上限默认值。未校准手机麦在 9–11 kHz 与参考麦相差 28 dB（交叉测量），
+# 超过 7 kHz 的数据不参与拟合与评分，但仍出图并标注"参考"。
+DEFAULT_MAX_FREQ_HZ = 7000.0
+
+# 响度补偿（makeup）上限。超过 +6 dB 时软限幅的压缩量会明显可闻。
+MAKEUP_MAX_DB = 6.0
+
+# 播放链路软限幅拐点（线性幅度），以上用 tanh 平滑压到 1.0。
+LIMITER_KNEE = 0.95
+
 
 # ================================================================ 频响工具
 
@@ -385,6 +416,9 @@ def fit_peq(f: np.ndarray, delta_db: np.ndarray, fs: int = 48_000,
         带来失真与功放削波，宁可少提升。
       * 衰减上限 max_cut_db（默认 -12 dB），避免把某个频段"抽空"。
       * 不做全局平移。headroom 由调用方用 preamp = −max(EQ) 单独给出。
+      * weight 参与"选哪里放滤波器"的决策，而不只是最后算 RMS。
+        低 SNR 频点的残差不可信，若不降权，滤波器会被噪声底牵着走（FIX-04）。
+        注意增益 g 仍取未加权的残差：一旦决定放滤波器，增益就该是物理上需要的量。
     返回 (filters, 残差 RMS)。
     """
     band = (f >= f_range[0]) & (f <= f_range[1])
@@ -393,6 +427,13 @@ def fit_peq(f: np.ndarray, delta_db: np.ndarray, fs: int = 48_000,
     if exclude is not None:
         resid = np.where(exclude, 0.0, resid)      # 凹陷区不拟合
     filters: list[PEQ] = []
+
+    def wmean(vals: np.ndarray, m: np.ndarray) -> float:
+        """加权均值；权重全为 0 时退化为算术均值，避免除零。"""
+        ww = w[m]
+        if not np.any(ww > 0):
+            return float(np.mean(vals))
+        return float(np.average(vals, weights=ww))
 
     # 1) 两端搁架: 只在整段同向偏移明显时才用（避免和峰值滤波器打架）
     for kind, lo, hi, f0 in (("lowshelf", 30.0, 120.0, 90.0),
@@ -404,20 +445,21 @@ def fit_peq(f: np.ndarray, delta_db: np.ndarray, fs: int = 48_000,
         m = (f >= lo) & (f <= hi)
         if not np.any(m):
             continue
-        avg = float(np.mean(resid[m]))
+        avg = wmean(resid[m], m)
         if abs(avg) >= 3.0:
             filt = PEQ(kind, f0, round(float(np.clip(avg, -6.0, 6.0)), 2), 0.7)
             filters.append(filt)
             resid = resid - filt.response(f, fs)
 
-    # 2) 峰值滤波器: 每次拟合残差最大处
+    # 2) 峰值滤波器: 每次在"加权残差"最大处放置
     used: list[float] = []
     for _ in range(n_peak):
         masked = resid.copy()
         masked[~band] = 0.0
         for uf in used:
             masked[np.abs(np.log2(f / uf)) < 0.2] = 0.0
-        i = int(np.argmax(np.abs(masked)))
+        # 选点用加权幅度：低 SNR 频点权重低，不会因为噪声抖动被优先选中
+        i = int(np.argmax(np.abs(masked * w)))
         g = float(np.clip(masked[i], max_cut_db, max_boost_db))
         if abs(g) < 1.0:
             break
@@ -437,7 +479,12 @@ def fit_peq(f: np.ndarray, delta_db: np.ndarray, fs: int = 48_000,
         used.append(f0)
         resid = resid - filt.response(f, fs)
 
-    rms = float(np.sqrt(np.average(resid[band] ** 2, weights=w[band])))
+    # 残差 RMS 用同一套权重，与选点口径一致；权重全 0 时退回等权，避免除零
+    wb = w[band]
+    if np.any(wb > 0):
+        rms = float(np.sqrt(np.average(resid[band] ** 2, weights=wb)))
+    else:
+        rms = float(np.sqrt(np.mean(resid[band] ** 2)))
     return filters, round(rms, 2)
 
 
@@ -462,7 +509,7 @@ def band_snr(f: np.ndarray, rec: np.ndarray, offset: int, ref_len: int,
     """
     逐频段 SNR：扫频段 PSD 与尾部静音段 PSD 之比。
     反卷积中 X(f) 在分子分母同时出现而抵消，故该比值就是频响的信噪比。
-    低于 10 dB 的频段视为"测到的是噪声"，不参与拟合。
+    低于 SNR_USABLE_MIN_DB（1/3 oct 平滑后）的频段视为"测到的是噪声"，不参与拟合。
     """
     seg = rec[offset:offset + ref_len]
     tail_start = min(offset + ref_len + int(0.05 * fs), max(rec.size - int(0.8 * fs), 0))
@@ -509,7 +556,7 @@ def measure(rec: np.ndarray, ref: np.ndarray, fs: int, f: np.ndarray,
 
 def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
             cal_path: str | None = None, n_peak: int = 8,
-            max_boost: float = 3.0, max_freq: float = 16_000.0,
+            max_boost: float = 3.0, max_freq: float = DEFAULT_MAX_FREQ_HZ,
             exclude_bands: list[tuple[float, float]] | None = None,
             snr_weight: bool = True) -> dict:
     fs, rec = load_wav_mono(rec_path)
@@ -527,12 +574,12 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
     tgt = target_curve(f, style, fs)
     delta = tgt - m.db
 
-    # 可用频段：逐频段 SNR ≥ 10 dB，取最长连续段（低频噪声底会整段失效，
+    # 可用频段：逐频段 SNR ≥ 12 dB，取最长连续段（低频噪声底会整段失效，
     # 不能简单用 min/max，否则会把噪声区一起圈进来）。
     # SNR 曲线先做 1/3 oct 平滑再判定：单点 SNR 在低频抖动极大（Welch 分箱少 +
     # 房间噪声起伏），不平滑会导致可用下限在 130–600 Hz 之间跳变。
     snr_s = smooth_frac_octave(f, m.snr_band_db, 3.0, variable=False)
-    usable = snr_s >= 12.0
+    usable = snr_s >= SNR_USABLE_MIN_DB
     runs, start = [], None
     for i, ok in enumerate(usable):
         if ok and start is None:
@@ -542,7 +589,10 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
             start = None
     if start is not None:
         runs.append((start, len(usable) - 1))
-    runs = [r for r in runs if f[r[1]] / f[r[0]] >= 0.5]     # 至少半个倍频程
+    # 宽度必须按"倍频程数"判定：log2(f_hi/f_lo) ≥ 0.5。
+    # 注意不能写成 f_hi/f_lo ≥ 0.5 —— 频率递增时该比值恒 ≥ 1，条件永远成立，
+    # 过滤会退化成空操作，孤立的高 SNR 单点仍会被圈进可用带。
+    runs = [r for r in runs if np.log2(f[r[1]] / f[r[0]]) >= MIN_USABLE_WIDTH_OCT]
     if runs:
         a, b = max(runs, key=lambda r: np.log2(f[r[1]] / f[r[0]]))
         f_lo, f_hi = float(max(30.0, f[a])), float(min(max_freq, f[b]))
@@ -572,7 +622,8 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
     w[f > 16_000] = 0.3
     if snr_weight:
         # 噪声加权：SNR 越低权重越小，避免用噪声底去驱动滤波器
-        w *= np.clip((snr_s - 6.0) / 14.0, 0.05, 1.0)
+        w *= np.clip((snr_s - SNR_WEIGHT_FLOOR_DB) / SNR_WEIGHT_SPAN_DB,
+                     SNR_WEIGHT_MIN, 1.0)
     w[excl] = 0.0
     filters, rms_resid = fit_peq(f, delta, fs, n_peak=n_peak,
                                  max_boost_db=max_boost, weight=w,
@@ -584,13 +635,35 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
     # makeup 负责响度：把 EQ 在可用带内的平均衰减补回来（粉噪加权 ≈ 对数网格等权）。
     # 补不回来时如实报告 loudness_delta_db，并由播放端限幅器兜底峰值。
     avg_eq = float(np.mean(eq_db[usable_mask & (~excl)])) if np.any(usable_mask & (~excl)) else 0.0
-    makeup = float(np.floor(np.clip(-avg_eq - preamp, 0.0, 6.0) * 10.0) / 10.0)
+    makeup = float(np.floor(np.clip(-avg_eq - preamp, 0.0, MAKEUP_MAX_DB) * 10.0) / 10.0)
     loudness_delta = round(preamp + makeup + avg_eq, 2)
     predicted_peak = round(preamp + makeup + float(np.max(eq_db)), 2)
     corrected = m.db + eq_db
     err_before = tgt - m.db
     err_after = tgt - corrected
     band = usable_mask & (~excl)
+
+    # 质量门控：可用带内最低 SNR 过低时，结果照出但明确标注不可信。
+    # 全局 SNR 高不代表每个频段都可信（base4 全局 32.1 dB，但带内最低仅 5.8 dB）。
+    band_snr_min = (round(float(np.min(m.snr_band_db[usable_mask])), 1)
+                    if np.any(usable_mask) else None)
+    low_conf_reasons: list[str] = []
+    if m.clipped:
+        low_conf_reasons.append("录音削波")
+    if band_snr_min is None:
+        low_conf_reasons.append("无可用频段")
+    elif band_snr_min < LOW_CONFIDENCE_BAND_SNR_DB:
+        low_conf_reasons.append(
+            f"带内最低 SNR {band_snr_min} dB < {LOW_CONFIDENCE_BAND_SNR_DB} dB")
+    if m.snr_db < 20:
+        low_conf_reasons.append(f"全局 SNR {m.snr_db} dB < 20 dB")
+
+    if low_conf_reasons:
+        confidence = "low"
+    elif m.snr_db >= 35:
+        confidence = "high"
+    else:
+        confidence = "medium"
 
     result = {
         "version": "1.0",
@@ -603,12 +676,11 @@ def analyze(rec_path: str, ref_path: str, style: str = "harman_room",
             "clipped": m.clipped,
             "rt60_s": m.rt60_s,
             "noise_floor_dbfs": m.noise_floor_db,
-            "confidence": ("high" if m.snr_db >= 35 and not m.clipped else
-                           "medium" if m.snr_db >= 20 else "low"),
+            "confidence": confidence,
+            "low_confidence_reasons": low_conf_reasons,
             "usable_band_hz": [round(f_lo, 1), round(f_hi, 1)],
             "mic_confidence_max_hz": max_freq,
-            "band_snr_min_db": round(float(np.min(m.snr_band_db[usable_mask])), 1)
-            if np.any(usable_mask) else None,
+            "band_snr_min_db": band_snr_min,
         },
         "modes": find_modes(f, m.db),
         "nulls": nulls,
@@ -745,6 +817,10 @@ def plot_result(res: dict, path: str) -> None:
     tgt = np.array(res["curves"]["target_db"])
     corr = np.array(res["curves"]["corrected_db"])
     eq = np.array(res["curves"]["eq_db"])
+    mic_max = float(res.get("quality", {}).get("mic_confidence_max_hz", 0.0) or 0.0)
+    usable = res.get("quality", {}).get("usable_band_hz") or [None, None]
+    conf = res.get("quality", {}).get("confidence", "?")
+    reasons = res.get("quality", {}).get("low_confidence_reasons") or []
 
     fig, ax = plt.subplots(3, 1, figsize=(10, 10.5), sharex=True,
                            gridspec_kw={"height_ratios": [2.2, 1.2, 1.2]})
@@ -752,15 +828,29 @@ def plot_result(res: dict, path: str) -> None:
         a.set_xscale("log")
         a.grid(True, which="both", alpha=0.25, linewidth=0.6)
         a.set_xlim(20, 20000)
+        # 麦克风置信上限以上的区域：数据仍在图上，但只是"参考"，不参与拟合与评分。
+        if mic_max > 0:
+            a.axvspan(mic_max, 20000, color="#f2cc60", alpha=0.12, zorder=0)
+        # 可用频段下限以下的区域同理：扬声器无输出或被噪声淹没。
+        if usable[0]:
+            a.axvspan(20, float(usable[0]), color="#9aa4b2", alpha=0.12, zorder=0)
 
     ax[0].plot(f, meas, color="#9aa4b2", lw=1.6, label="测量 (measured)")
     ax[0].plot(f, tgt, color="#2f6fed", lw=1.8, ls="--", label="目标 (target)")
     ax[0].plot(f, corr, color="#d1495b", lw=1.8, label="预测校正 (predicted)")
+    if mic_max > 0:
+        ax[0].axvline(mic_max, color="#b8860b", lw=1.0, ls=":")
+        ax[0].text(mic_max * 1.03, ax[0].get_ylim()[1] * 0.92,
+                   f"{mic_max:.0f} Hz 以上仅供参考（麦克风未校准）",
+                   fontsize=8, color="#b8860b", va="top")
     ax[0].set_ylabel("幅度 (dB)")
-    ax[0].set_title(f"{res['input']['style_name']}  |  "
-                    f"RMS {res['metrics']['rms_error_before_db']}→"
-                    f"{res['metrics']['rms_error_after_db']} dB  |  "
-                    f"score {res['metrics']['score_before']}→{res['metrics']['score_after']}")
+    title = (f"{res['input']['style_name']}  |  "
+             f"RMS {res['metrics']['rms_error_before_db']}→"
+             f"{res['metrics']['rms_error_after_db']} dB  |  "
+             f"score {res['metrics']['score_before']}→{res['metrics']['score_after']}")
+    if conf == "low":
+        title += f"\n⚠ 低置信度：{'；'.join(reasons)}"
+    ax[0].set_title(title, fontsize=11)
     ax[0].legend(loc="lower left", fontsize=9)
 
     ax[1].axhline(0, color="#888", lw=0.8)
@@ -796,8 +886,13 @@ def main() -> None:
     p1.add_argument("--cal", default=None, help="麦克风校准 CSV: freq_hz,offset_db")
     p1.add_argument("--n-peak", type=int, default=8)
     p1.add_argument("--max-boost", type=float, default=3.0)
-    p1.add_argument("--max-freq", type=float, default=16000.0,
-                    help="麦克风置信上限（未校准手机麦建议 7000）")
+    p1.add_argument("--max-freq", type=float, default=DEFAULT_MAX_FREQ_HZ,
+                    help="麦克风置信上限（未校准手机麦 7000；已校准可放宽到 16000）")
+    p1.add_argument("--exclude-band", type=float, nargs=2, action="append",
+                    metavar=("LO_HZ", "HI_HZ"), default=None,
+                    help="排除频段（提升无效带），可重复传入，例：--exclude-band 427 480")
+    p1.add_argument("--no-snr-weight", action="store_true",
+                    help="关闭 SNR 加权拟合（仅用于对照研究）")
     p1.add_argument("--out", default="out/result.json")
     p1.add_argument("--plot", default=None)
 
@@ -812,7 +907,10 @@ def main() -> None:
 
     res = analyze(args.rec, args.ref, args.style, args.cal,
                   n_peak=args.n_peak, max_boost=args.max_boost,
-                  max_freq=args.max_freq)
+                  max_freq=args.max_freq,
+                  exclude_bands=[tuple(b) for b in args.exclude_band]
+                  if args.exclude_band else None,
+                  snr_weight=not args.no_snr_weight)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, indent=2)
