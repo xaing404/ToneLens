@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手机基准（sw360dp）。平板/横屏覆盖见 values-sw600dp、values-land。 -->
+    <dimen name="page_padding">16dp</dimen>
+    <dimen name="card_padding">14dp</dimen>
+    <dimen name="card_radius">14dp</dimen>
+    <dimen name="card_gap">12dp</dimen>
+    <dimen name="row_gap">8dp</dimen>
+    <dimen name="inline_gap">6dp</dimen>
+
+    <dimen name="app_bar_height">56dp</dimen>
+    <dimen name="nav_height">64dp</dimen>
+    <dimen name="nav_rail_width">96dp</dimen>
+    <dimen name="nav_item_height">52dp</dimen>
+    <dimen name="touch_min">48dp</dimen>
+    <dimen name="divider">1dp</dimen>
+
+    <dimen name="chart_height">260dp</dimen>
+    <dimen name="chart_height_compact">180dp</dimen>
+    <dimen name="chart_pad_left">40dp</dimen>
+    <dimen name="chart_pad_bottom">22dp</dimen>
+    <dimen name="chart_pad_top">10dp</dimen>
+    <dimen name="chart_pad_right">10dp</dimen>
+
+    <dimen name="gauge_size">104dp</dimen>
+    <dimen name="meter_height">18dp</dimen>
+    <dimen name="preset_card_width">228dp</dimen>
+    <dimen name="legend_dot">10dp</dimen>
+
+    <dimen name="text_display">28sp</dimen>
+    <dimen name="text_title">20sp</dimen>
+    <dimen name="text_section">16sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_mono">12sp</dimen>
+    <dimen name="text_micro">11sp</dimen>
+</resources>

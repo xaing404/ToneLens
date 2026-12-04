@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_root"
+    android:fillViewport="true"
+    android:scrollbarStyle="outsideOverlay">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <TextView
+            android:id="@+id/result_banner_mic"
+            style="@style/Banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/row_gap"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/result_banner_boundary"
+            style="@style/Banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/card_gap"
+            android:background="@drawable/bg_banner_warn"
+            android:text="@string/result_note_boundary"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_caption" />
+
+        <!-- 曲线 -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginBottom="@dimen/card_gap">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_card_chart" />
+
+            <com.wb.audiotune.ui.CurveChartView
+                android:id="@+id/chart"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chart_height"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:id="@+id/legend_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/chart_controls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/chart_readout"
+                style="@style/TextMono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:minHeight="34dp" />
+
+            <TextView
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_note_smooth" />
+        </LinearLayout>
+
+        <!-- 指标 -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginBottom="@dimen/card_gap">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_card_metrics" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.wb.audiotune.ui.ScoreGaugeView
+                    android:id="@+id/gauge"
+                    android:layout_width="@dimen/gauge_size"
+                    android:layout_height="@dimen/gauge_size" />
+
+                <LinearLayout
+                    android:id="@+id/metrics_container"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/card_gap"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/result_note_score" />
+        </LinearLayout>
+
+        <!-- 风格预设 -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginBottom="@dimen/card_gap">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_card_presets" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/presets_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/preset_detail"
+                style="@style/TextCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap" />
+
+            <TextView
+                android:id="@+id/preset_source"
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/warn" />
+        </LinearLayout>
+
+        <!-- 导出 -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_card_export" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_export_json"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/inline_gap"
+                    android:layout_weight="1"
+                    android:text="@string/export_json" />
+
+                <Button
+                    android:id="@+id/btn_export_csv"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/inline_gap"
+                    android:layout_weight="1"
+                    android:text="@string/export_csv" />
+
+                <Button
+                    android:id="@+id/btn_export_rew"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/inline_gap"
+                    android:layout_weight="1"
+                    android:text="@string/export_rew" />
+
+                <Button
+                    android:id="@+id/btn_export_png"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/export_png" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/export_path"
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- 空状态 -->
+        <LinearLayout
+            android:id="@+id/result_empty"
+            style="@style/Card"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_empty" />
+
+            <TextView
+                style="@style/TextMono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/result_empty_hint" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

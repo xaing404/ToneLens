@@ -1,4 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ToneLens</string>
+    <string name="app_tagline">听见之前，先看见</string>
+
+    <!-- 导航 -->
+    <string name="nav_measure">测量</string>
+    <string name="nav_result">结果</string>
+    <string name="nav_eq">EQ</string>
+    <string name="nav_diag">诊断</string>
+    <string name="nav_history">历史</string>
+    <string name="action_refresh">刷新</string>
+
+    <!-- 通用 -->
+    <string name="common_none">—</string>
+    <string name="common_unknown">未知</string>
+    <string name="common_yes">是</string>
+    <string name="common_no">否</string>
+    <string name="common_hz">Hz</string>
+    <string name="common_db">dB</string>
+    <string name="common_percent">%</string>
+
+    <!-- 测量页 -->
+    <string name="measure_title">测量</string>
+    <string name="measure_card_env">环境与权限</string>
+    <string name="measure_card_noise">环境噪声检查</string>
+    <string name="measure_card_run">测量参数</string>
+    <string name="measure_card_progress">测量进度</string>
+    <string name="measure_card_meta">本次采集</string>
+    <string name="measure_label_permission">麦克风权限</string>
+    <string name="measure_label_route">输出路由</string>
+    <string name="measure_label_input">采集路由</string>
+    <string name="measure_label_volume">系统音量</string>
+    <string name="measure_label_signal">测试音</string>
+    <string name="measure_label_tag">take 标签</string>
+    <string name="measure_label_with_eq">测量时下发当前 EQ（复测用）</string>
+    <string name="measure_hint_volume">建议固定 9/16：16 会削波，6 以下低频 SNR 不足</string>
+    <string name="measure_hint_linear">测量链路保持线性：只加 preamp，makeup 与限幅强制关闭，否则测到的是"限幅后"的响应</string>
+    <string name="measure_hint_bluetooth">检测到蓝牙输出：时钟漂移与编码会污染测量，已降级为仅记录</string>
+    <string name="measure_btn_noise">采集 3 s 背景噪声</string>
+    <string name="measure_btn_start">开始测量</string>
+    <string name="measure_btn_play_eq">播放（带 EQ）</string>
+    <string name="measure_btn_play_bypass">播放（旁路）</string>
+    <string name="measure_btn_view">查看分析结果</string>
+    <string name="measure_btn_request">申请麦克风权限</string>
+    <string name="measure_stage_idle">待命</string>
+    <string name="measure_stage_permission">等待麦克风授权</string>
+    <string name="measure_stage_noise">采集背景噪声</string>
+    <string name="measure_stage_preroll">预滚 0.3 s（先录后播）</string>
+    <string name="measure_stage_play">播放扫频并同步采集</string>
+    <string name="measure_stage_tail">收尾静音段（用于底噪估计）</string>
+    <string name="measure_stage_write">写盘 meta / done</string>
+    <string name="measure_stage_done">完成</string>
+    <string name="measure_stage_failed">失败</string>
+    <string name="measure_perm_granted">已授权</string>
+    <string name="measure_perm_denied">未授权</string>
+    <string name="measure_perm_needed">需要 RECORD_AUDIO 才能采集</string>
+
+    <!-- 结果页 -->
+    <string name="result_title">结果</string>
+    <string name="result_card_chart">频响曲线</string>
+    <string name="result_card_metrics">指标</string>
+    <string name="result_card_presets">风格预设</string>
+    <string name="result_card_export">导出</string>
+    <string name="result_legend_measured">实测</string>
+    <string name="result_legend_target">目标</string>
+    <string name="result_legend_predicted">预测校正</string>
+    <string name="result_legend_eq">EQ 合成</string>
+    <string name="result_smooth_3">1/3 oct</string>
+    <string name="result_smooth_6">1/6 oct</string>
+    <string name="result_smooth_24">1/24 oct</string>
+    <string name="result_toggle_target">目标</string>
+    <string name="result_toggle_predicted">预测</string>
+    <string name="result_toggle_eq">EQ</string>
+    <string name="result_toggle_regions">参考带</string>
+    <string name="result_note_score">评分仅用于前后对比，不是绝对音质</string>
+    <string name="result_note_smooth">显示平滑只影响观感，不改变已拟合的 EQ 参数</string>
+    <string name="result_note_mic">未校准手机麦：%1$s 以上仅作参考，不参与拟合与评分</string>
+    <string name="result_note_low">%1$s 以下为参考区：扬声器无有效输出</string>
+    <string name="result_note_boundary">EQ 的能力边界是削峰：凹陷、SBIR、混响、群延时都修不了</string>
+    <string name="result_empty">当前没有分析结果</string>
+    <string name="result_empty_hint">1) 在「测量」页完成一次 take；\n2) 控制端拉回 PCM 并分析：\nadb pull /sdcard/Android/data/com.wb.audiotune/files/rec_&lt;tag&gt;.pcm\npython tools/analyze.py run --rec &lt;tag&gt;.wav --ref android/app/assets/tones/sweep_full.wav --style harman_room --max-freq 7000 --out &lt;tag&gt;_result.json\n3) 把 &lt;tag&gt;_result.json 与 eq_&lt;style&gt;.json 推回同一目录，再点「刷新」</string>
+
+    <!-- EQ 页 -->
+    <string name="eq_title">EQ 参数</string>
+    <string name="eq_card_summary">概览与约束</string>
+    <string name="eq_card_preview">响应预览</string>
+    <string name="eq_card_filters">滤波器</string>
+    <string name="eq_card_actions">操作</string>
+    <string name="eq_label_preamp">preamp</string>
+    <string name="eq_label_makeup">makeup</string>
+    <string name="eq_label_loudness">响度变化</string>
+    <string name="eq_label_peak">预测数字峰值</string>
+    <string name="eq_label_count">滤波器数量</string>
+    <string name="eq_label_freq">频率</string>
+    <string name="eq_label_gain">增益</string>
+    <string name="eq_label_q">Q</string>
+    <string name="eq_btn_add">添加滤波器</string>
+    <string name="eq_btn_reset">重置</string>
+    <string name="eq_btn_bypass">旁路</string>
+    <string name="eq_btn_ab">A/B 对比</string>
+    <string name="eq_btn_copy">复制 JSON</string>
+    <string name="eq_btn_export">导出</string>
+    <string name="eq_btn_remove">删除</string>
+    <string name="eq_note_limits">硬约束：单段增益 ∈ [−12, +3] dB、Q ∈ [0.5, 6]、≤10 段、preamp ∈ [−6, 0] dB</string>
+    <string name="eq_note_measure">测量时 makeup 强制为 0，仅播放验证才补偿响度</string>
+    <string name="eq_kind_peak">峰值 Peak</string>
+    <string name="eq_kind_lowshelf">低搁架 Low-shelf</string>
+    <string name="eq_kind_highshelf">高搁架 High-shelf</string>
+
+    <!-- 诊断页 -->
+    <string name="diag_title">诊断</string>
+    <string name="diag_card_quality">测量质量</string>
+    <string name="diag_card_confidence">置信度</string>
+    <string name="diag_card_room">房间</string>
+    <string name="diag_card_uncorrectable">不可校正区</string>
+    <string name="diag_card_advice">建议</string>
+    <string name="diag_card_boundary">能力边界</string>
+    <string name="diag_card_ineffective">提升无效带</string>
+
+    <!-- 历史页 -->
+    <string name="history_title">历史与闭环</string>
+    <string name="history_card_compare">闭环对比</string>
+    <string name="history_card_list">会话</string>
+    <string name="history_btn_set_base">设为基线</string>
+    <string name="history_btn_set_after">设为复测</string>
+    <string name="history_btn_clear">清除选择</string>
+    <string name="history_btn_load">载入</string>
+    <string name="history_hint">闭环对比必须使用同一噪声条件下连续完成的基线与复测；跨时段对比会把噪声差算成模型误差</string>
+
+    <!-- 导出 -->
+    <string name="export_json">JSON</string>
+    <string name="export_csv">CSV</string>
+    <string name="export_rew">REW</string>
+    <string name="export_png">图片</string>
 </resources>

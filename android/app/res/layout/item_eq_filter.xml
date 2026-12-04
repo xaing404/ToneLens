@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 单个滤波器：三条滑杆分别对应 频率 / 增益 / Q，范围由 EqPage 按硬约束夹取。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_alt"
+    android:layout_marginBottom="@dimen/row_gap"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/filter_title"
+            style="@style/TextBody"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_filter_toggle"
+            style="@style/BtnGhost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="@dimen/inline_gap"
+            android:minHeight="40dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:textSize="@dimen/text_caption" />
+
+        <Button
+            android:id="@+id/btn_filter_remove"
+            style="@style/BtnDanger"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="@string/eq_btn_remove"
+            android:textSize="@dimen/text_caption" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/TextCaption"
+            android:layout_width="44dp"
+            android:layout_height="wrap_content"
+            android:text="@string/eq_label_freq" />
+
+        <SeekBar
+            android:id="@+id/seek_freq"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="1000" />
+
+        <TextView
+            android:id="@+id/value_freq"
+            style="@style/TextMono"
+            android:layout_width="84dp"
+            android:layout_height="wrap_content"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/TextCaption"
+            android:layout_width="44dp"
+            android:layout_height="wrap_content"
+            android:text="@string/eq_label_gain" />
+
+        <SeekBar
+            android:id="@+id/seek_gain"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="150" />
+
+        <TextView
+            android:id="@+id/value_gain"
+            style="@style/TextMono"
+            android:layout_width="84dp"
+            android:layout_height="wrap_content"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/TextCaption"
+            android:layout_width="44dp"
+            android:layout_height="wrap_content"
+            android:text="@string/eq_label_q" />
+
+        <SeekBar
+            android:id="@+id/seek_q"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="110" />
+
+        <TextView
+            android:id="@+id/value_q"
+            style="@style/TextMono"
+            android:layout_width="84dp"
+            android:layout_height="wrap_content"
+            android:gravity="end" />
+    </LinearLayout>
+</LinearLayout>

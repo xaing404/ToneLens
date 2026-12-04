@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_root"
+    android:fillViewport="true"
+    android:scrollbarStyle="outsideOverlay">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <!-- 概览与约束 -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginBottom="@dimen/card_gap">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/eq_card_summary" />
+
+            <LinearLayout
+                android:id="@+id/eq_summary_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/eq_badges"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/eq_note_limits" />
+        </LinearLayout>
+
+        <!-- 响应预览 -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginBottom="@dimen/card_gap">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/eq_card_preview" />
+
+            <com.wb.audiotune.ui.CurveChartView
+                android:id="@+id/eq_chart"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chart_height_compact"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/eq_note_measure" />
+        </LinearLayout>
+
+        <!-- 滤波器 -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginBottom="@dimen/card_gap">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/TextSection"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/eq_card_filters" />
+
+                <Button
+                    android:id="@+id/btn_add_filter"
+                    style="@style/BtnGhost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/eq_btn_add" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/filters_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- 操作 -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/TextSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/eq_card_actions" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_reset"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/inline_gap"
+                    android:layout_weight="1"
+                    android:text="@string/eq_btn_reset" />
+
+                <Button
+                    android:id="@+id/btn_bypass"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/inline_gap"
+                    android:layout_weight="1"
+                    android:text="@string/eq_btn_bypass" />
+
+                <Button
+                    android:id="@+id/btn_ab"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/eq_btn_ab" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/row_gap"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_copy_json"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/inline_gap"
+                    android:layout_weight="1"
+                    android:text="@string/eq_btn_copy" />
+
+                <Button
+                    android:id="@+id/btn_export_eq"
+                    style="@style/BtnPrimary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/eq_btn_export" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/eq_export_path"
+                style="@style/TextMicro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

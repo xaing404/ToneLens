@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="@dimen/card_gap"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/legend_dot"
+        android:layout_width="@dimen/legend_dot"
+        android:layout_height="@dimen/legend_dot"
+        android:layout_marginRight="6dp"
+        android:background="@drawable/bg_legend_dot" />
+
+    <TextView
+        android:id="@+id/legend_label"
+        style="@style/TextMicro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</LinearLayout>

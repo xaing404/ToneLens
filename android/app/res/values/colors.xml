@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 曲线配色：与 tools/analyze.py::plot_result 逐色一致，
+         保证端侧图与离线 PNG 可以直接对照，不会出现"同一曲线两种颜色"。 -->
+    <color name="curve_measured">#9aa4b2</color>
+    <color name="curve_target">#2f6fed</color>
+    <color name="curve_predicted">#d1495b</color>
+    <color name="curve_eq">#e07a5f</color>
+
+    <!-- 背景层级：root < surface < surface_alt < elevated -->
+    <color name="bg_root">#0e1014</color>
+    <color name="bg_surface">#171a21</color>
+    <color name="bg_surface_alt">#1e222b</color>
+    <color name="bg_elevated">#262b36</color>
+
+    <color name="outline">#2c323d</color>
+    <color name="outline_strong">#3d4654</color>
+
+    <color name="text_primary">#e8ebf1</color>
+    <color name="text_secondary">#a3acb9</color>
+    <color name="text_disabled">#6b7481</color>
+    <color name="text_on_accent">#ffffff</color>
+
+    <color name="accent">#2f6fed</color>
+    <color name="accent_soft">#332f6fed</color>
+    <color name="good">#3fb27f</color>
+    <color name="good_soft">#333fb27f</color>
+    <color name="warn">#e0a13a</color>
+    <color name="warn_soft">#33e0a13a</color>
+    <color name="bad">#d1495b</color>
+    <color name="bad_soft">#33d1495b</color>
+    <color name="limited">#e07a5f</color>
+    <color name="limited_soft">#40e07a5f</color>
+    <color name="null_band">#9b6fd6</color>
+    <color name="null_soft">#409b6fd6</color>
+    <color name="reference">#7a8494</color>
+    <color name="reference_soft">#287a8494</color>
+
+    <color name="grid_major">#38ffffff</color>
+    <color name="grid_minor">#16ffffff</color>
+    <color name="axis_text">#8b95a3</color>
+    <color name="cursor">#e8ebf1</color>
+    <color name="transparent">#00000000</color>
+</resources>
